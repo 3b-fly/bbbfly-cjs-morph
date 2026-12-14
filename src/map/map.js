@@ -44,6 +44,10 @@ bbbfly.morph.MapBox = function(def,ref,parent){
         Type: 'bbbfly.morph.MapLayers',
         IgnoreModifyIfMissing: true
       },
+      Export:{
+        Type: 'bbbfly.morph.MapExport',
+        IgnoreModifyIfMissing: true
+      },
       DrawBar:{
         Type: 'bbbfly.morph.MapDrawBar',
         IgnoreModifyIfMissing: true
@@ -65,6 +69,220 @@ bbbfly.morph.MapBox = function(def,ref,parent){
 
   bbbfly.morph.misc.ApplyControlClassName(def,'MapBox');
   return ngCreateControlAsType(def,'bbbfly.MapBox',ref,parent);
+};
+
+/**
+ * @class
+ * @type control
+ * @extends bbbfly.MapCopyrights
+ * @implements bbbfly.Morph.Control
+ *
+ * @inpackage map
+ *
+ * @param {bbbfly.MapCopyrights.Definition} [def=undefined] - Descendant definition
+ * @param {object} [ref=undefined] - Reference owner
+ * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
+ */
+bbbfly.morph.MapCopyrights = function(def,ref,parent){
+  def = def || {};
+
+  ng_MergeDef(def,{
+    CreteFromType: 'bbbfly.morph.ContentFrame',
+    Controls: {
+      TitlePanel: {
+        Controls:{
+          Refresh: {
+            Type: 'bbbfly.morph.ContentIconButton',
+            Data: { Icon: 'refresh' }
+          },
+          Title: {
+            Type: 'bbbfly.morph.Title',
+            Data: {
+              TextAlign: bbbfly.Text.textalign.center
+            }
+          },
+          Close: {
+            Type: 'bbbfly.morph.ContentIconButton',
+            Data: { Icon: 'close' }
+          }
+        }
+      },
+      CopyrightsPanel: {
+        Type: 'bbbfly.morph.InputFrame',
+        Controls: {
+          CopyrightsText: {
+            Type: 'bbbfly.morph.Text',
+            Data: {
+              AutoSize: bbbfly.Text.autosize.vertical
+            }
+          }
+        }
+      }
+    }
+  });
+
+  return ngCreateControlAsType(def,'bbbfly.MapCopyrights',ref,parent);
+};
+
+/**
+ * @class
+ * @type control
+ * @extends bbbfly.MapLayers
+ * @implements bbbfly.Morph.Control
+ *
+ * @inpackage map
+ *
+ * @param {bbbfly.MapLayers.Definition} [def=undefined] - Descendant definition
+ * @param {object} [ref=undefined] - Reference owner
+ * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
+ */
+bbbfly.morph.MapLayers = function(def,ref,parent){
+  def = def || {};
+
+  ng_MergeDef(def,{
+    CreteFromType: 'bbbfly.morph.ContentFrame',
+    Controls: {
+      TitlePanel: {
+        Controls:{
+          Refresh: {
+            Type: 'bbbfly.morph.ContentIconButton',
+            Data: { Icon: 'refresh' }
+          },
+          Title: {
+            Type: 'bbbfly.morph.Title',
+            Data: { TextAlign: bbbfly.Text.textalign.center }
+          },
+          Close: {
+            Type: 'bbbfly.morph.ContentIconButton',
+            Data: { Icon: 'close' }
+          }
+        }
+      },
+      List: {
+        Type: 'bbbfly.morph.ContentCheckList'
+      }
+    }
+  });
+
+  return ngCreateControlAsType(def,'bbbfly.MapLayers',ref,parent);
+};
+
+/**
+ * @class
+ * @type control
+ * @extends bbbfly.MapExport
+ * @implements bbbfly.Morph.Control
+ *
+ * @inpackage map
+ *
+ * @param {bbbfly.MapExport.Definition} [def=undefined] - Descendant definition
+ * @param {object} [ref=undefined] - Reference owner
+ * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
+ */
+bbbfly.morph.MapExport = function(def,ref,parent){
+  def = def || {};
+
+  ng_MergeDef(def,{
+    CreteFromType: 'bbbfly.morph.ContentFrame',
+    Controls: {
+      TitlePanel: {
+        Controls:{
+          Title: {
+            Type: 'bbbfly.morph.Title',
+            Data: { TextAlign: bbbfly.Text.textalign.center }
+          },
+          Close: {
+            Type: 'bbbfly.morph.ContentIconButton',
+            Data: { Icon: 'close' }
+          }
+        }
+      }
+    }
+  });
+
+  return ngCreateControlAsType(def,'bbbfly.MapExport',ref,parent);
+};
+
+/**
+ * @class
+ * @type control
+ * @extends bbbfly.MapDrawBar
+ * @implements bbbfly.Morph.Control
+ *
+ * @inpackage map
+ *
+ * @param {bbbfly.MapDrawBar.Definition} [def=undefined] - Descendant definition
+ * @param {object} [ref=undefined] - Reference owner
+ * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
+ */
+bbbfly.morph.MapDrawBar = function(def,ref,parent){
+  def = def || {};
+
+  ng_MergeDef(def,{
+    CreteFromType: 'bbbfly.morph.ContentWrapper',
+    style: { zIndex: 3 },
+    Data: {
+      WrapperOptions:{
+        AutoSize: true,
+        TrackChanges: true
+      },
+      FrameDef: {
+        Type: 'bbbfly.Wrapper',
+        Data: {
+          WrapperOptions: {
+            AutoSize: true,
+            TrackChanges: true
+          }
+        }
+      },
+      ButtonDef: {
+        Type: 'bbbfly.morph.ContentIconButton'
+      }
+    }
+  });
+
+  return ngCreateControlAsType(def,'bbbfly.MapDrawBar',ref,parent);
+};
+
+/**
+ * @class
+ * @type control
+ * @extends bbbfly.MapModeBar
+ * @implements bbbfly.Morph.Control
+ *
+ * @inpackage map
+ *
+ * @param {bbbfly.MapModeBar.Definition} [def=undefined] - Descendant definition
+ * @param {object} [ref=undefined] - Reference owner
+ * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
+ */
+bbbfly.morph.MapModeBar = function(def,ref,parent){
+  def = def || {};
+
+  ng_MergeDef(def,{
+    CreteFromType: 'bbbfly.morph.ContentWrapper',
+    style: { zIndex: 3 },
+    Data: {
+      WrapperOptions:{
+        AutoSize: true,
+        TrackChanges: true
+      },
+      FrameDef: {
+        Type: 'bbbfly.Wrapper',
+        Data: {
+          WrapperOptions: {
+            AutoSize: true,
+            TrackChanges: true
+          }
+        }
+      },
+      ButtonDef: {
+        Type: 'bbbfly.morph.ContentIconButton'
+      }
+    }
+  });
+
+  return ngCreateControlAsType(def,'bbbfly.MapModeBar',ref,parent);
 };
 
 /**
@@ -108,6 +326,11 @@ bbbfly.morph.MapSideBar = function(def,ref,parent){
           Layers: {
             IgnoreModifyIfMissing: true,
             Data: { Icon: 'layers' }
+
+          },
+          Export: {
+            IgnoreModifyIfMissing: true,
+            Data: { Icon: 'save' }
 
           },
           Copyrights: {
@@ -171,184 +394,6 @@ bbbfly.morph.MapZoomSlider = function(def,ref,parent){
   return ngCreateControlAsType(def,'bbbfly.MapZoomSlider',ref,parent);
 };
 
-/**
- * @class
- * @type control
- * @extends bbbfly.MapCopyrights
- * @implements bbbfly.Morph.Control
- *
- * @inpackage map
- *
- * @param {bbbfly.MapCopyrights.Definition} [def=undefined] - Descendant definition
- * @param {object} [ref=undefined] - Reference owner
- * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
- */
-bbbfly.morph.MapCopyrights = function(def,ref,parent){
-  def = def || {};
-
-  ng_MergeDef(def,{
-    CreteFromType: 'bbbfly.morph.ContentFrame',
-    Controls: {
-      TitlePanel: {
-        Controls:{
-          Refresh: {
-            Type: 'bbbfly.morph.ContentIconButton',
-            Data: { Icon: 'refresh' }
-          },
-          Title: {
-            Type: 'bbbfly.morph.Title',
-            Data: {
-              TextAlign: bbbfly.Text.textalign.center
-            }
-          },
-          Close: {
-            Type: 'bbbfly.morph.ContentIconButton',
-            Data: { Icon: 'close' }
-          }
-        }
-      },
-      CopyrightsPanel: {
-        Type: 'bbbfly.morph.InputFrame',
-        Controls: {
-          CopyrightsText: {
-            Type: 'bbbfly.morph.Text',
-            Data: {
-              AutoSize: bbbfly.Text.autosize.vertical
-            }
-          }
-        }
-      }
-    }
-  });
-
-  return ngCreateControlAsType(def,'bbbfly.MapCopyrights',ref,parent);
-};
-
-/**
- * @class
- * @type control
- * @extends bbbfly.MapDrawBar
- * @implements bbbfly.Morph.Control
- *
- * @inpackage map
- *
- * @param {bbbfly.MapDrawBar.Definition} [def=undefined] - Descendant definition
- * @param {object} [ref=undefined] - Reference owner
- * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
- */
-bbbfly.morph.MapDrawBar = function(def,ref,parent){
-  def = def || {};
-
-  ng_MergeDef(def,{
-    CreteFromType: 'bbbfly.morph.ContentWrapper',
-    style: { zIndex: 3 },
-    Data: {
-      WrapperOptions:{
-        AutoSize: true,
-        TrackChanges: true
-      },
-      FrameDef: {
-        Type: 'bbbfly.Wrapper',
-        Data: {
-          WrapperOptions: {
-            AutoSize: true,
-            TrackChanges: true
-          }
-        }
-      },
-      ButtonDef: {
-        Type: 'bbbfly.morph.ContentIconButton'
-      }
-    }
-  });
-
-  return ngCreateControlAsType(def,'bbbfly.MapDrawBar',ref,parent);
-};
-
-/**
- * @class
- * @type control
- * @extends bbbfly.MapLayers
- * @implements bbbfly.Morph.Control
- *
- * @inpackage map
- *
- * @param {bbbfly.MapLayers.Definition} [def=undefined] - Descendant definition
- * @param {object} [ref=undefined] - Reference owner
- * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
- */
-bbbfly.morph.MapLayers = function(def,ref,parent){
-  def = def || {};
-
-  ng_MergeDef(def,{
-    CreteFromType: 'bbbfly.morph.ContentFrame',
-    Controls: {
-      TitlePanel: {
-        Controls:{
-          Refresh: {
-            Type: 'bbbfly.morph.ContentIconButton',
-            Data: { Icon: 'refresh' }
-          },
-          Title: {
-            Type: 'bbbfly.morph.Title',
-            Data: { TextAlign: bbbfly.Text.textalign.center }
-          },
-          Close: {
-            Type: 'bbbfly.morph.ContentIconButton',
-            Data: { Icon: 'close' }
-          }
-        }
-      },
-      List: {
-        Type: 'bbbfly.morph.ContentCheckList'
-      }
-    }
-  });
-
-  return ngCreateControlAsType(def,'bbbfly.MapLayers',ref,parent);
-};
-
-/**
- * @class
- * @type control
- * @extends bbbfly.MapModeBar
- * @implements bbbfly.Morph.Control
- *
- * @inpackage map
- *
- * @param {bbbfly.MapModeBar.Definition} [def=undefined] - Descendant definition
- * @param {object} [ref=undefined] - Reference owner
- * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
- */
-bbbfly.morph.MapModeBar = function(def,ref,parent){
-  def = def || {};
-
-  ng_MergeDef(def,{
-    CreteFromType: 'bbbfly.morph.ContentWrapper',
-    style: { zIndex: 3 },
-    Data: {
-      WrapperOptions:{
-        AutoSize: true,
-        TrackChanges: true
-      },
-      FrameDef: {
-        Type: 'bbbfly.Wrapper',
-        Data: {
-          WrapperOptions: {
-            AutoSize: true,
-            TrackChanges: true
-          }
-        }
-      },
-      ButtonDef: {
-        Type: 'bbbfly.morph.ContentIconButton'
-      }
-    }
-  });
-
-  return ngCreateControlAsType(def,'bbbfly.MapModeBar',ref,parent);
-};
-
 /** @ignore */
 ngUserControls = ngUserControls || new Array();
 ngUserControls['bbbfly_morph_map'] = {
@@ -357,22 +402,25 @@ ngUserControls['bbbfly_morph_map'] = {
       'bbbfly.morph.MapBox',bbbfly.morph.MapBox
     );
     bbbfly.Morph.RegisterControlType(
-      'bbbfly.morph.MapSideBar',bbbfly.morph.MapSideBar
-    );
-    bbbfly.Morph.RegisterControlType(
-      'bbbfly.morph.MapZoomSlider',bbbfly.morph.MapZoomSlider
-    );
-    bbbfly.Morph.RegisterControlType(
       'bbbfly.morph.MapCopyrights',bbbfly.morph.MapCopyrights
-    );
-    bbbfly.Morph.RegisterControlType(
-      'bbbfly.morph.MapDrawBar',bbbfly.morph.MapDrawBar
     );
     bbbfly.Morph.RegisterControlType(
       'bbbfly.morph.MapLayers',bbbfly.morph.MapLayers
     );
     bbbfly.Morph.RegisterControlType(
+      'bbbfly.morph.MapExport',bbbfly.morph.MapExport
+    );
+    bbbfly.Morph.RegisterControlType(
+      'bbbfly.morph.MapDrawBar',bbbfly.morph.MapDrawBar
+    );
+    bbbfly.Morph.RegisterControlType(
       'bbbfly.morph.MapModeBar',bbbfly.morph.MapModeBar
+    );
+    bbbfly.Morph.RegisterControlType(
+      'bbbfly.morph.MapSideBar',bbbfly.morph.MapSideBar
+    );
+    bbbfly.Morph.RegisterControlType(
+      'bbbfly.morph.MapZoomSlider',bbbfly.morph.MapZoomSlider
     );
   }
 };

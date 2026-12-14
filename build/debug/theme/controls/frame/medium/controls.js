@@ -289,6 +289,10 @@ bbbfly.morph.theme.frame.medium.controls.MapBox = function(def,imgs){
         R:30,W:320,T:-1,B:-1,
         IgnoreModifyIfMissing: true
       },
+      Export:{
+        R:30,W:320,T:-1,B:-1,
+        IgnoreModifyIfMissing: true
+      },
       DrawBar:{
         R:-1,T:-1,
         IgnoreModifyIfMissing: true
@@ -306,40 +310,6 @@ bbbfly.morph.theme.frame.medium.controls.MapBox = function(def,imgs){
         IgnoreModifyIfMissing: true,
         Events: {
           OnUpdated: bbbfly.morph.theme.frame.medium.controls._positionMap
-        }
-      }
-    }
-  });
-};
-bbbfly.morph.theme.frame.medium.controls.MapSideBar = function(def,imgs){
-  ng_MergeDef(def,{
-    W:32,
-    SectionDef: { L:0,R:0 }
-  });
-};
-bbbfly.morph.theme.frame.medium.controls.MapZoomSlider = function(def,imgs){
-  ng_MergeDef(def,{
-    W:28,
-    Controls: {
-      ZoomIn: { L:0,T:0 },
-      ZoomOut: { L:0,B:0 },
-      Slider: {
-        L:0,R:0,T:27,B:27,
-        Data: { HandleIndent: 11 },
-        Controls: {
-          Rail: {
-            L:'50%',W:6,T:10,B:10,
-            style: { marginLeft: '-3px' },
-            Data: { Frame: imgs.Frame.Panel.Inner }
-          },
-          Handle: {
-            L:'50%',W:24,H:8,
-            style: {
-              marginLeft: '-12px',
-              marginTop: '-4px'
-            },
-            Data: { Frame: imgs.ButtonFrame.Handle }
-          }
         }
       }
     }
@@ -374,16 +344,6 @@ bbbfly.morph.theme.frame.medium.controls.MapCopyrights = function(def,imgs){
     }
   });
 };
-bbbfly.morph.theme.frame.medium.controls.MapDrawBar = function(def,imgs){
-  ng_MergeDef(def,{
-    W:32,
-    Data: {
-      FrameDef: {
-        L:0,R:0
-      }
-    }
-  });
-};
 bbbfly.morph.theme.frame.medium.controls.MapLayers = function(def,imgs){
   ng_MergeDef(def,{
     Controls: {
@@ -404,12 +364,72 @@ bbbfly.morph.theme.frame.medium.controls.MapLayers = function(def,imgs){
     }
   });
 };
+bbbfly.morph.theme.frame.medium.controls.MapExport = function(def,imgs){
+  ng_MergeDef(def,{
+    Controls: {
+      TitlePanel: {
+        L:5,R:5,T:5,H:28,
+        Controls:{
+          Title: {
+            H: bbbfly.morph.Title.LineHeight,
+            L:33,R:33,T:0
+          },
+          Close: { R:0,T:0 }
+        }
+      }
+    }
+  });
+};
+bbbfly.morph.theme.frame.medium.controls.MapDrawBar = function(def,imgs){
+  ng_MergeDef(def,{
+    W:32,
+    Data: {
+      FrameDef: {
+        L:0,R:0
+      }
+    }
+  });
+};
 bbbfly.morph.theme.frame.medium.controls.MapModeBar = function(def,imgs){
   ng_MergeDef(def,{
     W:32,
     Data: {
       FrameDef: {
         L:0,R:0
+      }
+    }
+  });
+};
+bbbfly.morph.theme.frame.medium.controls.MapSideBar = function(def,imgs){
+  ng_MergeDef(def,{
+    W:32,
+    SectionDef: { L:0,R:0 }
+  });
+};
+bbbfly.morph.theme.frame.medium.controls.MapZoomSlider = function(def,imgs){
+  ng_MergeDef(def,{
+    W:28,
+    Controls: {
+      ZoomIn: { L:0,T:0 },
+      ZoomOut: { L:0,B:0 },
+      Slider: {
+        L:0,R:0,T:27,B:27,
+        Data: { HandleIndent: 11 },
+        Controls: {
+          Rail: {
+            L:'50%',W:6,T:10,B:10,
+            style: { marginLeft: '-3px' },
+            Data: { Frame: imgs.Frame.Panel.Inner }
+          },
+          Handle: {
+            L:'50%',W:24,H:8,
+            style: {
+              marginLeft: '-12px',
+              marginTop: '-4px'
+            },
+            Data: { Frame: imgs.ButtonFrame.Handle }
+          }
+        }
       }
     }
   });
@@ -496,23 +516,26 @@ bbbfly.morph.theme.frame.medium.controls.SkinControl = function(def,imgs){
     case 'bbbfly.morph.MapBox':
       this.MapBox(def,imgs);
     break;
+    case 'bbbfly.morph.MapCopyrights':
+      this.MapCopyrights(def,imgs);
+    break;
+    case 'bbbfly.morph.MapLayers':
+      this.MapLayers(def,imgs);
+    break;
+    case 'bbbfly.morph.MapExport':
+      this.MapExport(def,imgs);
+    break;
+    case 'bbbfly.morph.MapDrawBar':
+      this.MapDrawBar(def,imgs);
+    break;
+    case 'bbbfly.morph.MapModeBar':
+      this.MapModeBar(def,imgs);
+    break;
     case 'bbbfly.morph.MapSideBar':
       this.MapSideBar(def,imgs);
     break;
     case 'bbbfly.morph.MapZoomSlider':
       this.MapZoomSlider(def,imgs);
-    break;
-    case 'bbbfly.morph.MapCopyrights':
-      this.MapCopyrights(def,imgs);
-    break;
-    case 'bbbfly.morph.MapDrawBar':
-      this.MapDrawBar(def,imgs);
-    break;
-    case 'bbbfly.morph.MapLayers':
-      this.MapLayers(def,imgs);
-    break;
-    case 'bbbfly.morph.MapModeBar':
-      this.MapModeBar(def,imgs);
     break;
   }
 };

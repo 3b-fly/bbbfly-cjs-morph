@@ -17,7 +17,7 @@ bbbfly.morph.Edit = function(def){
       }
     }
   });
-
+  
   return def;
 };
 bbbfly.morph.EditBox = function(def,ref,parent){
