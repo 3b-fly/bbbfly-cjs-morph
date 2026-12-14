@@ -355,7 +355,7 @@ bbbfly.morph.theme.frame.medium.Images = {
         }
       },
       icon: {
-        Path: 'morph-medium-icon.png?3',
+        Path: 'morph-medium-icon.png?4',
         Anchors: {
           misc: { L:0, T:0 }
         }
@@ -465,7 +465,10 @@ bbbfly.morph.theme.frame.medium.Images = {
     copyright: 17,
     drop: 18,
     circle: 19,
-    set: 20
+    set: 20,
+    save: 21,
+    download: 22,
+    export: 23
   },
   Padding: bbbfly.morph.theme.frame.medium.images._padding,
   Image: bbbfly.morph.theme.frame.medium.images._image,
