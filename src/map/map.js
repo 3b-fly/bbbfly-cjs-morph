@@ -330,7 +330,7 @@ bbbfly.morph.MapSideBar = function(def,ref,parent){
           },
           Export: {
             IgnoreModifyIfMissing: true,
-            Data: { Icon: 'save' }
+            Data: { Icon: 'export' }
 
           },
           Copyrights: {
