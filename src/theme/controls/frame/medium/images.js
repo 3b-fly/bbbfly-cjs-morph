@@ -51,9 +51,9 @@ bbbfly.morph.theme.frame.medium.images._image = function(anchor,padding){
 /** @ignore */
 bbbfly.morph.theme.frame.medium.images._progressDot = function(anchor){
   return {
-    T:0,
-    L:0, DL:24,
-    W:22, H:22,
+    T:0, W:28, H:28,
+    L:0, oL:30, SL:30, oSL:30, DL:60, DSL:60,
+    IL:60, oIL:60, ISL:60, oISL:60, DIL:60, DISL:60,
     Src:{Img:'progress_dot', Anchor:anchor}
   };
 };
@@ -61,10 +61,20 @@ bbbfly.morph.theme.frame.medium.images._progressDot = function(anchor){
 /** @ignore */
 bbbfly.morph.theme.frame.medium.images._progressRing = function(anchor){
   return {
-    T:0,
-    L:0, DL:42,
-    W:40, H:40,
+    T:0, W:40, H:40,
+    L:0, oL:0, SL:42, oSL:42, DL:84, DSL:84,
+    IL:84, oIL:84, ISL:84, oISL:84, DIL:84, DISL:84,
     Src:{Img:'progress_ring', Anchor:anchor}
+  };
+};
+
+/** @ignore */
+bbbfly.morph.theme.frame.medium.images._progressLine = function(anchor){
+  return {
+    T:0, W:78, H:28,
+    L:0, oL:80, SL:80, oSL:80, DL:160, DSL:160,
+    IL:160, oIL:160, ISL:160, oISL:160, DIL:160, DISL:160,
+    Src:{Img:'progress_line', Anchor:anchor}
   };
 };
 
@@ -307,13 +317,22 @@ bbbfly.morph.theme.frame.medium.Images = {
       progress_dot: {
         Path: 'morph-medium-progress_dot.gif?3',
         Anchors: {
-          ring: { L:0, T:0 }
+          panel: { L:0, T:0 },
+          button: { L:0, T:30 }
         }
       },
       progress_ring: {
         Path: 'morph-medium-progress_ring.gif?3',
         Anchors: {
-          ring: { L:0, T:0 }
+          panel: { L:0, T:0 },
+          button: { L:0, T:42 }
+        }
+      },
+      progress_line: {
+        Path: 'morph-medium-progress_line.gif?3',
+        Anchors: {
+          panel: { L:0, T:0 },
+          button: { L:0, T:30 }
         }
       },
       frame: {
@@ -471,9 +490,17 @@ bbbfly.morph.theme.frame.medium.Images = {
           Info: this.HintAnchors('frame_hint_info')
         }
       },
-      Progress: {
-        Dot: this.ProgressDot('dot'),
-        Ring: this.ProgressRing('ring')
+      Progress: { 
+        Panel: {
+          Dot: this.ProgressDot('panel'),
+          Ring: this.ProgressRing('panel'),
+          Line: this.ProgressLine('panel')
+        },
+        Button: {
+          Dot: this.ProgressDot('button'),
+          Ring: this.ProgressRing('button'),
+          Line: this.ProgressLine('button')
+        }
       },
       ButtonFrame: {
         Panel: this.ButtonFrame('button_panel'),
@@ -539,6 +566,8 @@ bbbfly.morph.theme.frame.medium.Images = {
   ProgressDot: bbbfly.morph.theme.frame.medium.images._progressDot,
   /** @private */
   ProgressRing: bbbfly.morph.theme.frame.medium.images._progressRing,
+    /** @private */
+  ProgressLine: bbbfly.morph.theme.frame.medium.images._progressLine,
   /** @private */
   PanelFrame: bbbfly.morph.theme.frame.medium.images._panelFrame,
   /** @private */
