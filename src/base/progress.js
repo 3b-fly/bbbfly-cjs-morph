@@ -49,6 +49,32 @@ bbbfly.morph.ProgressBar = function(def,ref,parent){
   return ngCreateControlAsType(def,'bbbfly.ProgressBar',ref,parent);
 };
 
+/**
+ * @class
+ * @type control
+ * @extends bbbfly.ProgressButton
+ *
+ * @inpackage progress
+ *
+ * @param {bbbfly.ProgressButton.Definition} [def=undefined] - Descendant definition
+ * @param {object} [ref=undefined] - Reference owner
+ * @param {object|string} [parent=undefined] - Parent DIV element or it's ID
+ */
+bbbfly.morph.ProgressButton = function(def,ref,parent){
+    def = def || {};
+
+  ng_MergeDef(def,{
+    Data: {
+      HintDef: {
+        Type: 'bbbfly.morph.TextHint'
+      }
+    }
+  });
+
+  bbbfly.morph.misc.ApplyControlClassName(def,'ContentButton');
+  return ngCreateControlAsType(def,'bbbfly.ProgressButton',ref,parent);
+};
+
 /** @ignore */
 ngUserControls = ngUserControls || new Array();
 ngUserControls['bbbfly_morph_progress'] = {
@@ -58,6 +84,9 @@ ngUserControls['bbbfly_morph_progress'] = {
     );
     bbbfly.Morph.RegisterControlType(
       'bbbfly.morph.ProgressBar',bbbfly.morph.ProgressBar
+    );
+    bbbfly.Morph.RegisterControlType(
+      'bbbfly.morph.ProgressButton',bbbfly.morph.ProgressButton
     );
   }
 };

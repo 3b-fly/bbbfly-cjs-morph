@@ -143,6 +143,17 @@ bbbfly.morph.theme.frame.medium.controls.ProgressBar = function(def,imgs){
 };
 
 /** @ignore */
+bbbfly.morph.theme.frame.medium.controls.ProgressButton = function(def,imgs){
+  ng_MergeDef(def,{
+    Data: {
+      ProcessIcon: imgs.Progress.Dot
+    }
+  });
+
+  this.ContentButton(def,imgs);
+};
+
+/** @ignore */
 bbbfly.morph.theme.frame.medium.controls.PanelButton = function(def,imgs){
   ng_MergeDef(def,{
     Data: {
@@ -551,6 +562,9 @@ bbbfly.morph.theme.frame.medium.controls.SkinControl = function(def,imgs){
     break;
     case 'bbbfly.morph.ProgressBar':
       this.ProgressBar(def,imgs);
+    break;
+    case 'bbbfly.morph.ProgressButton':
+      this.ProgressButton(def,imgs);
     break;
     //button
     case 'bbbfly.morph.PanelButton':
