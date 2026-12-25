@@ -100,9 +100,7 @@ bbbfly.morph.theme.frame.medium.controls.TextHint = function(def,imgs){
 };
 bbbfly.morph.theme.frame.medium.controls.ProgressRing = function(def,imgs){
   ng_MergeDef(def,{
-    Data: {
-      Image: imgs.Progress.Ring
-    }
+    Data: { Image: imgs.Progress.Panel.Ring }
   });
 };
 bbbfly.morph.theme.frame.medium.controls.ProgressBar = function(def,imgs){
@@ -116,9 +114,7 @@ bbbfly.morph.theme.frame.medium.controls.ProgressBar = function(def,imgs){
 };
 bbbfly.morph.theme.frame.medium.controls.ProgressButton = function(def,imgs){
   ng_MergeDef(def,{
-    Data: {
-      ProcessIcon: imgs.Progress.Dot
-    }
+    Data: { ProcessIcon: imgs.Progress.Button.Line }
   });
 
   this.ContentButton(def,imgs);
