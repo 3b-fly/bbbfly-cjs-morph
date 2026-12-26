@@ -196,6 +196,29 @@ bbbfly.morph.MapExport = function(def,ref,parent){
             Data: { Icon: 'close' }
           }
         }
+      },
+      List: {
+        Type: 'bbbfly.morph.ContentCheckList',
+        L:5,R:5,T:38,B:38
+      },
+      ButtonsPanel: {
+        L:0,R:0,B:0,H:38,
+        style: { zIndex: 3 },
+        Controls: {
+          Buttons: {
+            T:5,H:28,L:5,R:5,
+            Controls: {
+              Export: {
+                Type: 'bbbfly.morph.ContentButton',
+                L:0,R:0,H:28,
+                Data: {
+                  TextAlign: bbbfly.Button.textalign.center,
+                  IconAlign: bbbfly.Button.iconalign.top
+                }
+              }
+            }
+          }
+        }
       }
     }
   });
